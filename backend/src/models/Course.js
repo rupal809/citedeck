@@ -9,6 +9,7 @@ const courseSchema = new mongoose.Schema(
     isPublished: { type: Boolean, default: false, index: true },
     publishedAt: { type: Date, default: null },
     coverImageKey: { type: String, default: null },
+    coverImageData: { type: Buffer, default: null, select: false },
     coverMimeType: { type: String, default: null },
     coverUpdatedAt: { type: Date, default: null },
   },

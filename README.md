@@ -2,6 +2,10 @@ LIVE URL - https://citedeck-gules.vercel.app
 
 # CiteDeck — Source-Grounded AI LMS & Auditable Assessment Engine
 
+**Live Demo:** https://citedeck-gules.vercel.app  
+**API Health:** https://citedeck-api.onrender.com/api/health  
+**Repository:** https://github.com/rupal809/citedeck
+
 **CiteDeck** is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) Learning Management System built for **AST Consulting's Forward Deployed Engineer (FDE)** technical assignment.
 
 Instead of blindly forwarding uploaded PDFs to an LLM and trusting the output, **CiteDeck verifies every AI-generated question against its exact source chunk**, quarantines indirect prompt-injection attacks before generation, and enforces cheat-resistant timed grading strictly on the server.

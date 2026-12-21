@@ -272,21 +272,18 @@ router.post(
         return res.status(400).json({ error: check.reason });
       }
 
-      await fs.mkdir(COVERS_DIR, { recursive: true });
+      // Store validated image bytes directly in MongoDB (select: false) so covers survive ephemeral container restarts
       const newKey = `${crypto.randomUUID()}.${check.ext}`;
-      await fs.writeFile(path.join(COVERS_DIR, newKey), req.file.buffer);
-
-      // Remove old cover binary if present
-      if (course.coverImageKey) {
-        await fs.unlink(path.join(COVERS_DIR, path.basename(course.coverImageKey))).catch(() => {});
-      }
-
       course.coverImageKey = newKey;
+      course.coverImageData = req.file.buffer;
       course.coverMimeType = check.mimeType;
       course.coverUpdatedAt = new Date();
       await course.save();
 
-      return res.json({ course });
+      // Strip binary buffer from API JSON response
+      const safeCourse = course.toObject();
+      delete safeCourse.coverImageData;
+      return res.json({ course: safeCourse });
     } catch (err) {
       return next(err);
     }
@@ -296,12 +293,27 @@ router.post(
 router.get('/:id/cover', async (req, res, next) => {
   try {
     const course = await Course.findById(req.params.id)
-      .select('coverImageKey coverMimeType isPublished')
+      .select('+coverImageData coverImageKey coverMimeType isPublished')
       .lean();
-    if (!course || !course.coverImageKey) {
+    if (!course || (!course.coverImageData && !course.coverImageKey)) {
       return res.status(404).json({ error: 'Cover image not found.' });
     }
 
+    res.setHeader('Content-Type', course.coverMimeType || 'image/jpeg');
+    res.setHeader('X-Content-Type-Options', 'nosniff');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+
+    // Primary: persistent MongoDB buffer
+    if (course.coverImageData) {
+      const buf = Buffer.isBuffer(course.coverImageData)
+        ? course.coverImageData
+        : course.coverImageData.buffer
+          ? Buffer.from(course.coverImageData.buffer)
+          : Buffer.from(course.coverImageData);
+      return res.send(buf);
+    }
+
+    // Legacy fallback: local disk file (for covers uploaded prior to DB migration)
     const fullPath = path.resolve(COVERS_DIR, path.basename(course.coverImageKey));
     if (!fullPath.startsWith(COVERS_DIR)) {
       return res.status(400).json({ error: 'Invalid cover reference.' });
@@ -313,9 +325,6 @@ router.get('/:id/cover', async (req, res, next) => {
       return res.status(404).json({ error: 'Cover image file missing.' });
     }
 
-    res.setHeader('Content-Type', course.coverMimeType || 'image/jpeg');
-    res.setHeader('X-Content-Type-Options', 'nosniff');
-    res.setHeader('Cache-Control', 'public, max-age=3600');
     return res.sendFile(fullPath);
   } catch (err) {
     return next(err);
@@ -330,12 +339,16 @@ router.delete('/:id/cover', requireAuth, requireRole('instructor'), async (req, 
     }
     if (course.coverImageKey) {
       await fs.unlink(path.join(COVERS_DIR, path.basename(course.coverImageKey))).catch(() => {});
-      course.coverImageKey = null;
-      course.coverMimeType = null;
-      course.coverUpdatedAt = null;
-      await course.save();
     }
-    return res.json({ course });
+    course.coverImageKey = null;
+    course.coverImageData = null;
+    course.coverMimeType = null;
+    course.coverUpdatedAt = null;
+    await course.save();
+
+    const safeCourse = course.toObject();
+    delete safeCourse.coverImageData;
+    return res.json({ course: safeCourse });
   } catch (err) {
     return next(err);
   }
