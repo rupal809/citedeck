@@ -2,7 +2,7 @@
 
 **Live App:** https://citedeck-gules.vercel.app  
 **API Health Check:** https://citedeck-api.onrender.com/api/health  
-**GitHub Repo:** https://github.com/rupal809/citedeck
+
 
 **CiteDeck** is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) Learning Management System .
 
