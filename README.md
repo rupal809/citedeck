@@ -4,7 +4,7 @@
 **API Health Check:** https://citedeck-api.onrender.com/api/health  
 **GitHub Repo:** https://github.com/rupal809/citedeck
 
-**CiteDeck** is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) Learning Management System built for **AST Consulting's Forward Deployed Engineer (FDE)** assignment.
+**CiteDeck** is a full-stack **MERN** (MongoDB, Express.js, React.js, Node.js) Learning Management System .
 
 It lets instructors upload study notes (**PDF, DOCX, or DOC**), generate quizzes with **Google Gemini AI**, check every question against the original notes before publishing, and run fair, timed quizzes for students.
 
