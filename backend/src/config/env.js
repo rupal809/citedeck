@@ -23,7 +23,7 @@ export const env = {
   jwtSecret: rawSecret || 'citedeck-dev-only-change-before-deploy-9f8e7d6c5b4a3210',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '24h',
   geminiApiKey: (process.env.GEMINI_API_KEY || '').trim(),
-  geminiModel: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+  geminiModel: (process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite').trim(),
   maxUploadBytes: Number(process.env.MAX_UPLOAD_MB || 10) * 1024 * 1024,
   quizGraceSeconds: Number(process.env.QUIZ_GRACE_SECONDS || 5),
   privateUploadsDir: path.resolve(__dirname, '../../private_uploads'),

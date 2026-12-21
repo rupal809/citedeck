@@ -158,7 +158,7 @@ Open **http://localhost:5173**
 | `JWT_SECRET` | Yes | Strong random secret (min 32 chars in production) |
 | `JWT_EXPIRES_IN` | No | JWT session TTL (default `24h`) |
 | `GEMINI_API_KEY` | Optional | Google AI Studio key. If omitted, runs transparently in `local_preview` extractive mode |
-| `GEMINI_MODEL` | No | Default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | No | Default `gemini-3.5-flash-lite` |
 | `MAX_UPLOAD_MB` | No | Max upload size in MB (default `10`) |
 | `QUIZ_GRACE_SECONDS` | No | Server timer network grace window (default `5`) |
 
