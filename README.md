@@ -219,6 +219,19 @@ Tests verify:
 
 ---
 
-## Screenshots / Demo Video
+## Screenshots
 
-> Add screenshots of Instructor Studio, Topic Coverage & Difficulty Mix, Quiz Review Quality Gate, Security Audit Log, Timed Quiz Runner, and Student Weak-Spot Insights here before submitting.
+### 1. Landing Page (Warm Cream Default + Light/Dark Mode Toggle)
+![CiteDeck Landing Page](docs/screenshots/01-landing-page.png)
+
+### 2. Clean Centered Registration & Role Selection
+![Create Account](docs/screenshots/02-auth-register.png)
+
+### 3. Instructor Studio (Persistent MongoDB Cover Images & Status Pills)
+![Instructor Studio](docs/screenshots/03-instructor-studio.jpg)
+
+### 4. AI Quiz Review Queue (Live Gemini Generation, 100/100 Quality & Source Grounding)
+![AI Quiz Review Quality Gate](docs/screenshots/04-ai-quiz-review-quality-gate.jpg)
+
+### 5. Student Portal (Enrolled Courses & Custom Course Covers)
+![Student Portal](docs/screenshots/05-student-portal.jpg)
