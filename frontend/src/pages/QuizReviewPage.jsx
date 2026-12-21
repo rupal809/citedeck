@@ -314,7 +314,7 @@ export function QuizReviewPage() {
                           key={oIdx}
                           className={`rounded-xl border px-3.5 py-2.5 text-sm flex items-center gap-2.5 ${
                             isCorrect
-                              ? 'border-sageOk/40 bg-sageOk-soft/60 text-sageOk font-semibold'
+                              ? 'border-sageOk/40 bg-sageOk-soft text-sageOk font-semibold'
                               : 'border-borderWarm bg-paper/50 text-ink/85'
                           }`}
                         >

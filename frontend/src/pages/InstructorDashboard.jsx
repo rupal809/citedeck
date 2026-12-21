@@ -155,10 +155,10 @@ export function InstructorDashboard() {
               <CourseCover course={course} className="h-40">
                 <div className="absolute top-3 right-3">
                   <span
-                    className={`rounded-full px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md shadow-sm ${
+                    className={`rounded-full bg-surface/95 px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-md shadow-sm border ${
                       course.isPublished
-                        ? 'bg-sageOk-soft/95 text-sageOk border border-sageOk/30'
-                        : 'bg-amberFlag-soft/95 text-amberFlag border border-amberFlag/30'
+                        ? 'text-sageOk border-sageOk/40'
+                        : 'text-amberFlag border-amberFlag/40'
                     }`}
                   >
                     {course.isPublished ? 'Published' : 'Draft'}

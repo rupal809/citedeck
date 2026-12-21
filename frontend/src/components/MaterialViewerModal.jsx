@@ -87,7 +87,7 @@ export function MaterialViewerModal({ materialId, highlightChunkId = null, onClo
                   isHighlighted
                     ? 'border-teal/60 bg-teal-soft ring-2 ring-teal/20'
                     : chunk.sanitized
-                      ? 'border-amberFlag/40 bg-amberFlag-soft/50'
+                      ? 'border-amberFlag/40 bg-amberFlag-soft'
                       : 'border-borderWarm bg-paper/70'
                 }`}
               >

@@ -114,7 +114,7 @@ export function LandingPage() {
             </p>
 
             <div className="grid gap-2 sm:grid-cols-2 text-xs">
-              <div className="rounded-xl border border-sageOk/40 bg-sageOk-soft/70 px-3 py-2.5 font-semibold text-sageOk">
+              <div className="rounded-xl border border-sageOk/40 bg-sageOk-soft px-3 py-2.5 font-semibold text-sageOk">
                 A. Client-side scripts cannot read them
               </div>
               <div className="rounded-xl border border-borderWarm bg-paper/70 px-3 py-2.5 text-muted">

@@ -73,7 +73,7 @@ export function StudentDashboard() {
               <CourseCover course={course} className="h-40">
                 {course.isEnrolled && (
                   <div className="absolute top-3 right-3">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-sageOk-soft/95 border border-sageOk/30 px-2.5 py-0.5 text-[11px] font-semibold text-sageOk backdrop-blur-md">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-surface/95 border border-sageOk/40 px-2.5 py-0.5 text-[11px] font-semibold text-sageOk shadow-sm backdrop-blur-md">
                       <CheckCircle2 className="h-3 w-3" /> Enrolled
                     </span>
                   </div>

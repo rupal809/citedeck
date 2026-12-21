@@ -103,9 +103,9 @@ export function AttemptResultPage() {
                     key={oIdx}
                     className={`rounded-xl border px-3.5 py-2.5 ${
                       isCorrect
-                        ? 'border-sageOk/40 bg-sageOk-soft/60 text-sageOk font-semibold'
+                        ? 'border-sageOk/40 bg-sageOk-soft text-sageOk font-semibold'
                         : isPicked && !isCorrect
-                          ? 'border-crimsonGuard/40 bg-crimsonGuard-soft/60 text-crimsonGuard'
+                          ? 'border-crimsonGuard/40 bg-crimsonGuard-soft text-crimsonGuard'
                           : 'border-borderWarm bg-paper/40 text-muted'
                     }`}
                   >
