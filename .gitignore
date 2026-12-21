@@ -1,0 +1,24 @@
+# Environment & Secrets (NEVER commit these!)
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+
+# Dependencies
+node_modules/
+backend/node_modules/
+frontend/node_modules/
+
+# Build output
+dist/
+frontend/dist/
+
+# Private uploaded files (keep folder, ignore uploaded binaries)
+backend/private_uploads/*
+!backend/private_uploads/.gitkeep
+
+# Logs & OS noise
+*.log
+.DS_Store
+Thumbs.db

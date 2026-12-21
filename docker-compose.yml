@@ -1,0 +1,13 @@
+# Optional 1-command local MongoDB for reviewers who don't want to set up MongoDB Atlas
+services:
+  mongo:
+    image: mongo:7
+    container_name: citedeck-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - citedeck_mongo_data:/data/db
+
+volumes:
+  citedeck_mongo_data:
